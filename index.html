@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillSwap Pro – Peer Learning</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="mySidebar" class="sidebar">
+    <a href="javascript:void(0)" onclick="closeNav()" style="font-size:30px; position:absolute; right:20px; top:10px; color:white; text-decoration:none;">&times;</a>
+    <a href="#" onclick="showDashboard()">🏠 Dashboard</a>
+    <a href="#" onclick="showProfile()">👤 My Profile</a>
+    <a href="#" onclick="showPage('help')">❓ Help Center</a>
+    <a href="#" onclick="showPage('contact')">📧 Contact Us</a>
+    <a href="#" onclick="logout()" style="color: #ff4d4d;">🚪 Logout</a>
+</div>
+
+<div id="login" class="page">
+    <div class="profile-box">
+        <h2 style="letter-spacing:3px">SKILL SWAP</h2>
+        <input id="loginEmail" placeholder="Email">
+        <input id="loginPass" type="password" placeholder="Password">
+        <button class="primary" onclick="login()">Enter Community</button>
+        <p style="margin-top:15px; font-size:14px">New here? <a href="#" onclick="showPage('register')" style="color:var(--magenta-glow); text-decoration:none;">Register</a></p>
+    </div>
+</div>
+
+<div id="register" class="page">
+    <div class="profile-box">
+        <h2 style="letter-spacing:3px">JOIN US</h2>
+        <input id="regName" placeholder="Full Name">
+        <input id="regEmail" placeholder="Email Address">
+        <input id="regPass" type="password" placeholder="Create Password">
+        <select id="regTeach">
+            <option value="">I can Teach...</option>
+            <option>Python Programming</option>
+            <option>Web Development (HTML/CSS/JS)</option>
+            <option>Mobile App Dev (React Native)</option>
+            <option>Cybersecurity & Ethical Hacking</option>
+            <option>AI & Machine Learning</option>
+            <option>UI/UX Design (Figma)</option>
+            <option>Data Science (SQL/R)</option>
+            <option>Cloud Computing (AWS/Azure)</option>
+        </select>
+        <select id="regLearn">
+            <option value="">I want to Learn...</option>
+            <option>Python Programming</option>
+            <option>Web Development (HTML/CSS/JS)</option>
+            <option>Mobile App Dev (React Native)</option>
+            <option>Cybersecurity & Ethical Hacking</option>
+            <option>AI & Machine Learning</option>
+            <option>UI/UX Design (Figma)</option>
+            <option>Data Science (SQL/R)</option>
+            <option>Cloud Computing (AWS/Azure)</option>
+        </select>
+        <button class="primary" onclick="registerAccount()">Create Account</button>
+        <p style="margin-top:15px; font-size:14px">Already have an account? <a href="#" onclick="showPage('login')" style="color:var(--magenta-glow); text-decoration:none;">Login</a></p>
+    </div>
+</div>
+
+<div id="dashboard" class="page">
+    <header>
+        <div style="display:flex; align-items:center; gap:15px">
+            <span onclick="openNav()" style="font-size:24px; cursor:pointer">&#9776;</span>
+            <span style="font-weight:bold">DASHBOARD</span>
+        </div>
+        <img id="navProfileIcon" class="user-profile-icon" src="" onclick="showProfile()">
+    </header>
+    <div style="padding: 20px;">
+        <div class="stats-container">
+            <div class="stat-card"><h4>Credits</h4><p id="creditVal">120</p></div>
+            <div class="stat-card"><h4>Peers</h4><p id="peerCount">0</p></div>
+            <div class="stat-card"><h4>Rating</h4><p>4.8</p></div>
+        </div>
+        <h3>Recommended Mentors</h3>
+        <div id="teachersList"></div>
+        <h3 style="margin-top:20px">Eager Learners</h3>
+        <div id="learnersList"></div>
+    </div>
+</div>
+
+<div id="profile" class="page">
+    <header>
+        <span onclick="openNav()" style="font-size:24px; cursor:pointer">&#9776;</span>
+        <span style="font-weight:bold">MY PROFILE</span>
+        <div style="width:42px"></div>
+    </header>
+    <div class="profile-box">
+        <img id="displayPic" class="profile-img-big" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" style="display:none" accept="image/*" onchange="previewImage(event)">
+        <p style="font-size:11px; color:var(--magenta-glow)">Tap photo to change</p>
+        <input id="profName" placeholder="Username">
+        <textarea id="profBio" placeholder="Tell us about yourself..." rows="3"></textarea>
+        <input id="profLinkedin" placeholder="LinkedIn URL">
+        <button class="primary" onclick="saveProfile()">Save Changes</button>
+        <button onclick="showDashboard()" style="background:none; border:none; color:#aaa; margin-top:10px; cursor:pointer">Back to Home</button>
+    </div>
+</div>
+
+<div id="chat" class="page">
+    <header>
+        <span onclick="showDashboard()" style="font-size:24px; cursor:pointer">&#8592;</span>
+        <span id="chatPartnerName" style="font-weight:bold">CHAT</span>
+        <div style="width:42px"></div>
+    </header>
+    <div style="padding: 20px; display:flex; flex-direction:column; height: calc(100vh - 70px);">
+        <div id="chatBox" class="chat-box"></div>
+        <div style="display:flex; gap:10px; margin-top:auto">
+            <input id="chatInput" placeholder="Write a message..." style="margin:0">
+            <button onclick="sendMessage()" style="background:white; border:none; border-radius:8px; padding:0 20px; font-weight:bold; color:black; cursor:pointer">Send</button>
+        </div>
+    </div>
+</div>
+
+<div id="help" class="page"><div class="profile-box"><h3>Help Center</h3><button class="primary" onclick="showDashboard()">Back</button></div></div>
+<div id="contact" class="page"><div class="profile-box"><h3>Contact Support</h3><button class="primary" onclick="showDashboard()">Back</button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
